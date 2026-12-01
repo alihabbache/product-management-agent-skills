@@ -275,6 +275,99 @@
     }
 
     /* Lifecycle Architecture Section */
+    .lifecycle-section {
+      margin: 60px 0 40px;
+    }
+
+    .lifecycle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .lifecycle-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .lifecycle-card:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+      background: var(--bg-card);
+      transform: translateY(-2px);
+    }
+
+    .lifecycle-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .lifecycle-step-badge {
+      font-size: 11px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .lifecycle-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lifecycle-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .lifecycle-skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .lifecycle-skill-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-sm);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #38bdf8;
+      text-decoration: none;
+      transition: var(--transition);
+      word-break: break-all;
+    }
+
+    .lifecycle-skill-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
     .section-header {
       margin: 80px 0 32px;
       display: flex;
@@ -659,7 +752,17 @@
       color: var(--primary);
     }
 
+    @media (max-width: 1024px) {
+      .lifecycle-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+    }
+
     @media (max-width: 768px) {
+      .lifecycle-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
       .skills-grid {
         grid-template-columns: 1fr;
       }
@@ -668,6 +771,33 @@
       }
       .nav-links {
         display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        padding: 12px;
+      }
+      .stat-number {
+        font-size: 22px;
+      }
+      .stat-label {
+        font-size: 11px;
+      }
+      .category-pills {
+        gap: 6px;
+      }
+      .pill {
+        font-size: 12px;
+        padding: 5px 10px;
+      }
+      .hero {
+        padding: 50px 0 40px;
+      }
+      .hero-title {
+        font-size: 28px;
       }
     }
   </style>
@@ -735,6 +865,162 @@
         <div class="stat-item">
           <div class="stat-number">MIT</div>
           <div class="stat-label">Open Source License</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lifecycle Architecture Section -->
+    <section id="architecture" class="lifecycle-section">
+      <div class="section-header" style="margin-top: 0;">
+        <div>
+          <h2 class="section-title">End-to-End Product Lifecycle Mapping</h2>
+          <p class="section-subtitle">Click any stage to filter the skills directory or inspect specific operational protocols.</p>
+        </div>
+      </div>
+
+      <div class="lifecycle-grid">
+        <!-- Stage 1 -->
+        <div class="lifecycle-card" onclick="filterCategoryAndScroll('discovery')">
+          <div class="lifecycle-card-top">
+            <span class="lifecycle-step-badge">STAGE 01</span>
+            <span class="skill-category-badge cat-discovery">Discovery</span>
+          </div>
+          <h3 class="lifecycle-card-title">🔍 Discovery & Research</h3>
+          <p class="lifecycle-card-desc">Synthesize qualitative customer feedback and interviews into structured JTBD and themes.</p>
+          <div class="lifecycle-skills-list">
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('customer-interview-synthesis')">
+              <span>customer-interview-synthesis</span>
+              <span>↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="lifecycle-card" onclick="filterCategoryAndScroll('strategy')">
+          <div class="lifecycle-card-top">
+            <span class="lifecycle-step-badge">STAGE 02</span>
+            <span class="skill-category-badge cat-strategy">Strategy</span>
+          </div>
+          <h3 class="lifecycle-card-title">🎯 Strategy & Business Modeling</h3>
+          <p class="lifecycle-card-desc">Define financial viability, ROI payback horizons, and measurable outcome OKRs.</p>
+          <div class="lifecycle-skills-list">
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('business-case-builder')">
+              <span>business-case-builder</span>
+              <span>↗</span>
+            </div>
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('okr-drafter')">
+              <span>okr-drafter</span>
+              <span>↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="lifecycle-card" onclick="filterCategoryAndScroll('prioritization')">
+          <div class="lifecycle-card-top">
+            <span class="lifecycle-step-badge">STAGE 03</span>
+            <span class="skill-category-badge cat-prioritization">Planning</span>
+          </div>
+          <h3 class="lifecycle-card-title">⚖️ Prioritization & Roadmapping</h3>
+          <p class="lifecycle-card-desc">Objective candidate ranking (RICE/WSJF) and audience-tailored strategic roadmaps.</p>
+          <div class="lifecycle-skills-list">
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('prioritization-scorer')">
+              <span>prioritization-scorer</span>
+              <span>↗</span>
+            </div>
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('roadmap-narrative')">
+              <span>roadmap-narrative</span>
+              <span>↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="lifecycle-card" onclick="filterCategoryAndScroll('definition')">
+          <div class="lifecycle-card-top">
+            <span class="lifecycle-step-badge">STAGE 04</span>
+            <span class="skill-category-badge cat-definition">Definition</span>
+          </div>
+          <h3 class="lifecycle-card-title">📐 Technical Definition & Delivery</h3>
+          <p class="lifecycle-card-desc">Lean PRDs, INVEST user story slicing with Gherkin criteria, and RAID governance.</p>
+          <div class="lifecycle-skills-list">
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('prd-writer')">
+              <span>prd-writer</span>
+              <span>↗</span>
+            </div>
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('user-story-splitter')">
+              <span>user-story-splitter</span>
+              <span>↗</span>
+            </div>
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('raid-log')">
+              <span>raid-log</span>
+              <span>↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 5 -->
+        <div class="lifecycle-card" onclick="filterCategoryAndScroll('analytics')">
+          <div class="lifecycle-card-top">
+            <span class="lifecycle-step-badge">STAGE 05</span>
+            <span class="skill-category-badge cat-analytics">Analytics</span>
+          </div>
+          <h3 class="lifecycle-card-title">📊 Telemetry, Analytics & Auditing</h3>
+          <p class="lifecycle-card-desc">Zero-hallucination data auditing, A/B experiment design, and event tracking schemas.</p>
+          <div class="lifecycle-skills-list">
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('excel-analysis-audit')">
+              <span>excel-analysis-audit</span>
+              <span>↗</span>
+            </div>
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('experiment-design')">
+              <span>experiment-design</span>
+              <span>↗</span>
+            </div>
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('analytics-instrumentation-plan')">
+              <span>analytics-instrumentation-plan</span>
+              <span>↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 6 -->
+        <div class="lifecycle-card" onclick="filterCategoryAndScroll('gtm')">
+          <div class="lifecycle-card-top">
+            <span class="lifecycle-step-badge">STAGE 06</span>
+            <span class="skill-category-badge cat-gtm">GTM</span>
+          </div>
+          <h3 class="lifecycle-card-title">🚀 Go-To-Market & Enablement</h3>
+          <p class="lifecycle-card-desc">Cross-functional readiness checklists and high-impact sales battlecards.</p>
+          <div class="lifecycle-skills-list">
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('launch-plan')">
+              <span>launch-plan</span>
+              <span>↗</span>
+            </div>
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('sales-enablement-session')">
+              <span>sales-enablement-session</span>
+              <span>↗</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 7 -->
+        <div class="lifecycle-card" onclick="filterCategoryAndScroll('comms')">
+          <div class="lifecycle-card-top">
+            <span class="lifecycle-step-badge">STAGE 07</span>
+            <span class="skill-category-badge cat-comms">Comms</span>
+          </div>
+          <h3 class="lifecycle-card-title">🏛️ Stakeholder & Executive Comms</h3>
+          <p class="lifecycle-card-desc">Pyramid-principle executive briefs and high-signal RAG status updates.</p>
+          <div class="lifecycle-skills-list">
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('exec-one-pager')">
+              <span>exec-one-pager</span>
+              <span>↗</span>
+            </div>
+            <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('stakeholder-status-update')">
+              <span>stakeholder-status-update</span>
+              <span>↗</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1189,6 +1475,22 @@
       navigator.clipboard.writeText(cmd).then(() => {
         showToast("Cloning command copied!");
       });
+    }
+
+    function filterCategoryAndScroll(cat) {
+      pills.forEach(p => {
+        if (p.dataset.category === cat) {
+          p.classList.add("active");
+        } else {
+          p.classList.remove("active");
+        }
+      });
+      currentCategory = cat;
+      renderSkills();
+      const el = document.getElementById("skills");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
     }
 
     // Initial render
