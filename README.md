@@ -190,7 +190,7 @@ A flagship skill in this repository is [`excel-analysis-audit`](./excel-analysis
 
 - 💼 **LinkedIn**: [linkedin.com/in/alihabbache](https://www.linkedin.com/in/alihabbache)
 - 🐙 **GitHub**: [github.com/alihabbache](https://github.com/alihabbache)
-- 📂 **Portfolio**: [github.com/alihabbache/product-management-agent-skills](https://github.com/alihabbache/product-management-agent-skills)
+- 📂 **Portfolio**: [alihabbache.com](https://www.alihabbache.com)
 
 ---
 
