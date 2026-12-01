@@ -410,7 +410,7 @@
 
     .search-input {
       width: 100%;
-      padding: 12px 16px 12px 42px;
+      padding: 12px 16px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -814,7 +814,7 @@
   <header>
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <div class="brand-icon">⚡</div>
+        <div class="brand-icon">PM</div>
         <div class="brand-text">PM Agent Skills</div>
         <span class="brand-tag">v0.1.0</span>
       </a>
@@ -846,10 +846,10 @@
       <div class="hero-cta">
         <a href="#skills" class="btn btn-primary">Browse 15 Skills ↓</a>
         <a href="https://github.com/alihabbache/product-management-agent-skills" target="_blank" class="btn btn-outline">
-          ⭐ Star on GitHub
+          Star on GitHub
         </a>
         <button class="btn btn-outline" onclick="copyInstallCommand()">
-          📋 Copy Clone Command
+          Copy Clone Command
         </button>
       </div>
 
@@ -889,7 +889,7 @@
             <span class="lifecycle-step-badge">STAGE 01</span>
             <span class="skill-category-badge cat-discovery">Discovery</span>
           </div>
-          <h3 class="lifecycle-card-title">🔍 Discovery & Research</h3>
+          <h3 class="lifecycle-card-title">Discovery & Research</h3>
           <p class="lifecycle-card-desc">Synthesize qualitative customer feedback and interviews into structured JTBD and themes.</p>
           <div class="lifecycle-skills-list">
             <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('customer-interview-synthesis')">
@@ -905,7 +905,7 @@
             <span class="lifecycle-step-badge">STAGE 02</span>
             <span class="skill-category-badge cat-strategy">Strategy</span>
           </div>
-          <h3 class="lifecycle-card-title">🎯 Strategy & Business Modeling</h3>
+          <h3 class="lifecycle-card-title">Strategy & Business Modeling</h3>
           <p class="lifecycle-card-desc">Define financial viability, ROI payback horizons, and measurable outcome OKRs.</p>
           <div class="lifecycle-skills-list">
             <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('business-case-builder')">
@@ -925,7 +925,7 @@
             <span class="lifecycle-step-badge">STAGE 03</span>
             <span class="skill-category-badge cat-prioritization">Planning</span>
           </div>
-          <h3 class="lifecycle-card-title">⚖️ Prioritization & Roadmapping</h3>
+          <h3 class="lifecycle-card-title">Prioritization & Roadmapping</h3>
           <p class="lifecycle-card-desc">Objective candidate ranking (RICE/WSJF) and audience-tailored strategic roadmaps.</p>
           <div class="lifecycle-skills-list">
             <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('prioritization-scorer')">
@@ -945,7 +945,7 @@
             <span class="lifecycle-step-badge">STAGE 04</span>
             <span class="skill-category-badge cat-definition">Definition</span>
           </div>
-          <h3 class="lifecycle-card-title">📐 Technical Definition & Delivery</h3>
+          <h3 class="lifecycle-card-title">Technical Definition & Delivery</h3>
           <p class="lifecycle-card-desc">Lean PRDs, INVEST user story slicing with Gherkin criteria, and RAID governance.</p>
           <div class="lifecycle-skills-list">
             <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('prd-writer')">
@@ -969,7 +969,7 @@
             <span class="lifecycle-step-badge">STAGE 05</span>
             <span class="skill-category-badge cat-analytics">Analytics</span>
           </div>
-          <h3 class="lifecycle-card-title">📊 Telemetry, Analytics & Auditing</h3>
+          <h3 class="lifecycle-card-title">Telemetry, Analytics & Auditing</h3>
           <p class="lifecycle-card-desc">Zero-hallucination data auditing, A/B experiment design, and event tracking schemas.</p>
           <div class="lifecycle-skills-list">
             <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('excel-analysis-audit')">
@@ -993,7 +993,7 @@
             <span class="lifecycle-step-badge">STAGE 06</span>
             <span class="skill-category-badge cat-gtm">GTM</span>
           </div>
-          <h3 class="lifecycle-card-title">🚀 Go-To-Market & Enablement</h3>
+          <h3 class="lifecycle-card-title">Go-To-Market & Enablement</h3>
           <p class="lifecycle-card-desc">Cross-functional readiness checklists and high-impact sales battlecards.</p>
           <div class="lifecycle-skills-list">
             <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('launch-plan')">
@@ -1013,7 +1013,7 @@
             <span class="lifecycle-step-badge">STAGE 07</span>
             <span class="skill-category-badge cat-comms">Comms</span>
           </div>
-          <h3 class="lifecycle-card-title">🏛️ Stakeholder & Executive Comms</h3>
+          <h3 class="lifecycle-card-title">Stakeholder & Executive Comms</h3>
           <p class="lifecycle-card-desc">Pyramid-principle executive briefs and high-signal RAG status updates.</p>
           <div class="lifecycle-skills-list">
             <div class="lifecycle-skill-chip" onclick="event.stopPropagation(); openModal('exec-one-pager')">
@@ -1041,7 +1041,6 @@
       <!-- Controls -->
       <div class="controls-panel">
         <div class="search-input-wrapper">
-          <span class="search-icon">🔍</span>
           <input type="text" id="searchInput" class="search-input" placeholder="Search by skill name, problem solved, keywords (e.g. 'PRD', 'RICE', 'A/B Test', 'Telemetry')...">
         </div>
         <div class="category-pills">
@@ -1069,28 +1068,24 @@
 
       <div class="recruiter-grid">
         <div class="value-card">
-          <span class="value-icon">🛡️</span>
           <h3 class="value-title">Zero-Hallucination Numeric Auditing</h3>
           <p class="value-desc">
             Traditional LLM analysis invents adoption metrics or misreads spreadsheet columns. Our <code style="color:#38bdf8;">excel-analysis-audit</code> generates a reproducible <code style="color:#38bdf8;">claims.json</code> backed by automated Python evaluation.
           </p>
         </div>
         <div class="value-card">
-          <span class="value-icon">📐</span>
           <h3 class="value-title">Strict Engineering Definition (INVEST)</h3>
           <p class="value-desc">
             Bridges the gap between strategic vision and implementation. Skills like <code style="color:#38bdf8;">user-story-splitter</code> and <code style="color:#38bdf8;">prd-writer</code> generate testable Gherkin acceptance criteria that engineering squads can build immediately.
           </p>
         </div>
         <div class="value-card">
-          <span class="value-icon">📊</span>
           <h3 class="value-title">End-to-End Metric Instrumentation</h3>
           <p class="value-desc">
             Eliminates telemetry blind spots prior to release. <code style="color:#38bdf8;">analytics-instrumentation-plan</code> and <code style="color:#38bdf8;">experiment-design</code> ensure every feature has explicit event schemas, funnels, and guardrails.
           </p>
         </div>
         <div class="value-card">
-          <span class="value-icon">🏛️</span>
           <h3 class="value-title">Pyramid Principle Executive Synthesis</h3>
           <p class="value-desc">
             Tailors communication for C-Suite and VP leadership. <code style="color:#38bdf8;">exec-one-pager</code> and <code style="color:#38bdf8;">stakeholder-status-update</code> deliver recommendation-first briefs that drive fast decision-making.
@@ -1387,7 +1382,7 @@
               Protocol & Details ↗
             </button>
             <button class="btn btn-primary btn-sm" onclick="copyPrompt('${skill.id}')" title="Copy Agent Prompt">
-              📋 Copy
+              Copy
             </button>
           </div>
         `;
@@ -1424,19 +1419,19 @@
         <h2 style="font-size: 24px; font-weight: 800; font-family: 'JetBrains Mono', monospace; margin-bottom: 12px;">${skill.name}</h2>
         <p style="font-size: 15px; color: var(--text-muted); margin-bottom: 24px;">${skill.description}</p>
 
-        <h3>🎯 Problem / Pain Point Addressed</h3>
+        <h3>Problem / Pain Point Addressed</h3>
         <p>${skill.painPoint}</p>
 
-        <h3>⚡ When to Trigger This Skill</h3>
+        <h3>When to Trigger This Skill</h3>
         <p>${skill.whenToUse}</p>
 
-        <h3>📥 Required Inputs</h3>
+        <h3>Required Inputs</h3>
         <p>${skill.inputs}</p>
 
-        <h3>📤 Standardized Deliverables</h3>
+        <h3>Standardized Deliverables</h3>
         <p>${skill.outputs}</p>
 
-        <h3>💻 Prompt / Usage Example</h3>
+        <h3>Prompt / Usage Example</h3>
         <pre>Please execute the '${skill.name}' skill for the following context:
 
 [Paste your raw input notes, transcript, or context here]</pre>
